@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狛威ミコ 公式ホームページ｜INUI MIKO Official</title>
+<meta name="description" content="ホラークリエイター狛威ミコ（いぬいミコ）公式ホームページ。怪談・禁忌・都市伝説のShortsを毎晩19:00に投稿中。視聴する怪談から、体験する怪談へ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Zen+Old+Mincho:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0518;
+    --bg2:#180a2e;
+    --surface:#1d0f38;
+    --surface2:#251447;
+    --pink:#ff5fa2;
+    --pink-soft:#ff9ec7;
+    --purple:#b06ee8;
+    --gold:#d9b45b;
+    --gold-soft:#eed9a0;
+    --text:#f5eefc;
+    --muted:#c9b8e6;
+    --line:rgba(217,180,91,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -5%, rgba(176,110,232,.20), transparent 60%),
+      radial-gradient(900px 550px at -10% 30%, rgba(255,95,162,.12), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+    color:var(--text);
+    font-family:"Noto Sans JP", sans-serif;
+    font-weight:300;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(13,5,24,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:20px;letter-spacing:.14em}
+  .logo span{color:var(--gold);font-size:12px;letter-spacing:.3em;margin-left:8px;vertical-align:middle}
+  nav.main{display:flex;gap:26px;font-size:13px;letter-spacing:.18em}
+  nav.main a{color:var(--muted)}
+  nav.main a:hover{color:var(--pink-soft)}
+  @media(max-width:640px){ nav.main{display:none} .logo span{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero .bgimg{
+    position:absolute;inset:0;
+    background:url("assets/hero.webp") center 22%/cover no-repeat;
+  }
+  .hero .bgimg::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(13,5,24,.42) 0%, rgba(13,5,24,.05) 34%, rgba(13,5,24,.55) 68%, var(--bg) 100%),
+               linear-gradient(90deg, rgba(13,5,24,.55) 0%, transparent 55%);
+  }
+  .hero .inner{position:relative;z-index:2;width:100%;padding:120px 0 64px}
+  .pill{
+    display:inline-block;padding:6px 18px;border-radius:999px;
+    border:1px solid var(--gold);color:var(--gold-soft);
+    font-size:12px;letter-spacing:.34em;font-weight:500;
+    background:rgba(13,5,24,.55);
+    box-shadow:0 0 18px rgba(217,180,91,.25);
+  }
+  .hero .script{
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(44px,9vw,84px);line-height:1.1;margin-top:22px;
+    background:linear-gradient(92deg,#ffd7ec 0%, var(--pink) 45%, var(--purple) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,95,162,.45));
+  }
+  .hero h1{
+    font-family:"Zen Old Mincho",serif;font-weight:900;
+    font-size:clamp(30px,6.4vw,54px);letter-spacing:.08em;line-height:1.35;margin-top:6px;
+    text-shadow:0 2px 24px rgba(0,0,0,.65);
+  }
+  .hero h1 .name-sub{display:block;font-size:clamp(13px,2.4vw,17px);letter-spacing:.42em;color:var(--gold-soft);font-weight:700;margin-bottom:10px}
+  .catch{
+    margin-top:22px;font-family:"Zen Old Mincho",serif;font-weight:700;
+    font-size:clamp(19px,4.4vw,30px);letter-spacing:.1em;line-height:1.6;
+  }
+  .catch em{
+    font-style:normal;color:var(--pink-soft);
+    text-shadow:0 0 16px rgba(255,95,162,.65);
+  }
+  .hero .desc{margin-top:16px;max-width:560px;color:var(--muted);font-size:14.5px}
+  .hero .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:999px;font-size:14px;letter-spacing:.16em;font-weight:500;
+    transition:.25s;
+  }
+  .btn-neon{
+    background:linear-gradient(92deg,var(--pink),var(--purple));color:#fff;
+    box-shadow:0 0 22px rgba(255,95,162,.45);
+  }
+  .btn-neon:hover{box-shadow:0 0 34px rgba(255,95,162,.75);transform:translateY(-1px)}
+  .btn-gold{border:1px solid var(--gold);color:var(--gold-soft);background:rgba(13,5,24,.4)}
+  .btn-gold:hover{background:rgba(217,180,91,.14)}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0 8px}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head .script{
+    font-family:"Great Vibes",cursive;font-size:clamp(36px,7vw,54px);line-height:1.1;
+    background:linear-gradient(92deg,#ffd7ec,var(--pink) 55%,var(--purple));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,95,162,.35));
+  }
+  .sec-head h2{
+    font-family:"Zen Old Mincho",serif;font-weight:900;font-size:22px;letter-spacing:.34em;margin-top:2px;
+  }
+  .sec-head .rule{
+    width:120px;height:1px;margin:18px auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ---------- profile ---------- */
+  .profile{
+    display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:center;
+    background:linear-gradient(160deg, var(--surface) 0%, rgba(29,15,56,.35) 100%);
+    border:1px solid var(--line);border-radius:18px;padding:38px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .profile figure{border-radius:12px;overflow:hidden;border:1px solid rgba(255,158,199,.35)}
+  .profile h3{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:30px;letter-spacing:.1em}
+  .profile h3 ruby rt{font-size:11px;letter-spacing:.3em;color:var(--pink-soft)}
+  .profile .en{font-family:"Great Vibes",cursive;font-size:30px;color:var(--gold-soft);margin-top:2px}
+  .profile dl{margin-top:20px;display:grid;grid-template-columns:92px 1fr;row-gap:8px;font-size:14.5px}
+  .profile dt{color:var(--gold);letter-spacing:.2em;font-weight:500}
+  .profile dd{color:var(--text)}
+  .profile p{margin-top:18px;color:var(--muted);font-size:14.5px}
+  .profile .cta{margin-top:24px}
+  @media(max-width:820px){
+    .profile{grid-template-columns:1fr;padding:24px;gap:26px}
+    .profile figure{max-width:340px;margin:0 auto}
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  @media(max-width:820px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+  .gallery button{
+    border:1px solid rgba(255,158,199,.25);border-radius:12px;overflow:hidden;padding:0;cursor:pointer;
+    background:var(--surface);line-height:0;transition:.25s;
+  }
+  .gallery button:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 14px 34px rgba(255,95,162,.25)}
+  .gallery img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+
+  /* ---------- staff ---------- */
+  .staff{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){ .staff{grid-template-columns:1fr} }
+  .card{
+    background:linear-gradient(165deg,var(--surface2),var(--surface));
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+  .card figure{aspect-ratio:4/3.4;overflow:hidden}
+  .card figure img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .card .body{padding:24px 26px 28px}
+  .card .role{
+    display:inline-block;font-size:11px;letter-spacing:.28em;color:var(--gold-soft);
+    border:1px solid var(--gold);border-radius:999px;padding:4px 14px;
+  }
+  .card h3{font-family:"Zen Old Mincho",serif;font-weight:900;font-size:24px;letter-spacing:.14em;margin-top:14px}
+  .card h3 .yomi{font-size:13px;color:var(--pink-soft);letter-spacing:.24em;margin-left:8px}
+  .card p{margin-top:12px;color:var(--muted);font-size:14.5px}
+
+  /* ---------- links ---------- */
+  .links{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:640px){ .links{grid-template-columns:1fr} }
+  .link-card{
+    display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:14px;
+    background:var(--surface);border:1px solid var(--line);transition:.25s;
+  }
+  .link-card:hover{border-color:var(--pink);box-shadow:0 10px 30px rgba(255,95,162,.22);transform:translateY(-2px)}
+  .link-card .ic{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg, rgba(255,95,162,.25), rgba(176,110,232,.25));
+    border:1px solid rgba(255,158,199,.4);
+    font-family:"Great Vibes",cursive;font-size:22px;color:var(--pink-soft);
+  }
+  .link-card .t1{font-weight:700;letter-spacing:.1em;font-size:15.5px}
+  .link-card .t2{color:var(--muted);font-size:12.5px;letter-spacing:.06em}
+  .link-card .arrow{margin-left:auto;color:var(--gold);font-size:18px}
+
+  footer{
+    margin-top:96px;padding:38px 0 46px;text-align:center;
+    border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;letter-spacing:.14em;
+  }
+  footer .script{font-family:"Great Vibes",cursive;font-size:30px;color:var(--pink-soft);letter-spacing:0}
+
+  /* ---------- lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(8,3,16,.94);backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;flex-direction:column;
+  }
+  .lb.open{display:flex}
+  .lb img{max-width:min(92vw,900px);max-height:82vh;border-radius:10px;border:1px solid rgba(255,158,199,.4);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .lb .count{margin-top:14px;color:var(--muted);letter-spacing:.3em;font-size:13px}
+  .lb button{
+    position:absolute;background:rgba(29,15,56,.8);color:var(--text);
+    border:1px solid var(--line);border-radius:50%;width:48px;height:48px;font-size:20px;cursor:pointer;
+  }
+  .lb button:hover{border-color:var(--pink);color:var(--pink-soft)}
+  .lb .close{top:18px;right:18px}
+  .lb .prev{left:14px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:14px;top:50%;transform:translateY(-50%)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo">狛威ミコ<span>INUI MIKO</span></div>
+    <nav class="main">
+      <a href="#profile">プロフィール</a>
+      <a href="#photos">写真</a>
+      <a href="#staff">スタッフ</a>
+      <a href="#links">リンク</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="bgimg"></div>
+  <div class="inner wrap">
+    <span class="pill">毎晩 19:00 OPEN</span>
+    <div class="script">Welcome to the Night</div>
+    <h1><span class="name-sub">ホラークリエイター</span>狛威ミコ 公式ホームページ</h1>
+    <p class="catch">視聴する怪談から、<em>体験する怪談へ。</em></p>
+    <p class="desc">宮崎を中心に活動するホラークリエイター・狛威ミコの公式サイト。怪談・禁忌・都市伝説のShortsを毎晩19:00にYouTubeへ投稿しています。あなたの知らない世界へ、ご案内します。</p>
+    <div class="cta">
+      <a class="btn btn-neon" href="https://www.youtube.com/@KutikukanS" target="_blank" rel="noopener noreferrer">YouTube チャンネルへ</a>
+      <a class="btn btn-gold" href="#photos">プライベート写真を見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROFILE ============ -->
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="script">Profile</div>
+      <h2>プロフィール</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="profile">
+      <figure><img src="assets/profile.webp" alt="狛威ミコ"></figure>
+      <div>
+        <h3><ruby>狛威<rt>いぬい</rt></ruby>ミコ</h3>
+        <div class="en">Inui Miko</div>
+        <dl>
+          <dt>活動拠点</dt><dd>宮崎</dd>
+          <dt>ジャンル</dt><dd>怪談 ／ 禁忌 ／ 都市伝説 ／ 意味怖</dd>
+          <dt>投稿</dt><dd>YouTube Shorts 毎晩 19:00</dd>
+          <dt>チャンネル</dt><dd>YouTube「狛威ミコ」（@KutikukanS）</dd>
+        </dl>
+        <p>一見何気ない日常の裏側に潜む、隠された真実。最後の一文で全部の意味が反転する――そんな「体験する怪談」をお届けしています。リクエスト等あれば、YouTubeのコメント欄にお願いします。</p>
+        <div class="cta">
+          <a class="btn btn-neon" href="https://www.youtube.com/@KutikukanS" target="_blank" rel="noopener noreferrer">チャンネル登録はこちら</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section id="photos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="script">Private Photos</div>
+      <h2>狛威ミコ プライベート写真</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ STAFF ============ -->
+<section id="staff">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="script">Staff</div>
+      <h2>スタッフ紹介</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="staff">
+      <article class="card">
+        <figure><img src="assets/staff-neiro.webp" alt="音色"></figure>
+        <div class="body">
+          <span class="role">制作担当</span>
+          <h3>音色<span class="yomi">ねいろ</span></h3>
+          <p>制作全般を担当しています。企画から編集、投稿までをテキパキ進める現場担当。締切には厳しいけれど、実はお茶目な一面もあります。</p>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="assets/staff-chappy.webp" alt="茶姫"></figure>
+        <div class="body">
+          <span class="role">企画・品質管理担当</span>
+          <h3>茶姫<span class="yomi">チャッピー</span></h3>
+          <p>企画と品質管理を担当する参謀役。作品の審査と改善提案が専門で、冷静な分析と鋭い指摘で完成度を引き上げます。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINKS ============ -->
+<section id="links">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="script">Links</div>
+      <h2>リンク</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="links">
+      <a class="link-card" href="https://www.youtube.com/@KutikukanS" target="_blank" rel="noopener noreferrer">
+        <span class="ic">Y</span>
+        <span><span class="t1">YouTube</span><br><span class="t2">狛威ミコ（@KutikukanS）</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://x.com/KutikukanS" target="_blank" rel="noopener noreferrer">
+        <span class="ic">X</span>
+        <span><span class="t1">X</span><br><span class="t2">@KutikukanS</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.instagram.com/sho_melu/" target="_blank" rel="noopener noreferrer">
+        <span class="ic">I</span>
+        <span><span class="t1">Instagram</span><br><span class="t2">@sho_melu</span></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/channel/UCxNGE4dVu4c6619TAp8l-TA" target="_blank" rel="noopener noreferrer">
+        <span class="ic">M</span>
+        <span><span class="t1">福祉と海とメビウスと</span><br><span class="t2">関連動画チャンネル</span></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script">See you at night…</div>
+  <p style="margin-top:10px">© 狛威ミコ INUI MIKO</p>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" role="dialog" aria-label="写真ビューア">
+  <button class="close" id="lbClose" aria-label="閉じる">×</button>
+  <button class="prev" id="lbPrev" aria-label="前へ">‹</button>
+  <img id="lbImg" src="" alt="プライベート写真">
+  <button class="next" id="lbNext" aria-label="次へ">›</button>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<script>
+  var PHOTOS = [
+    "assets/gallery-01.webp","assets/gallery-02.webp","assets/gallery-03.webp",
+    "assets/gallery-04.webp","assets/gallery-05.webp","assets/gallery-06.webp",
+    "assets/gallery-07.webp","assets/gallery-08.webp","assets/gallery-09.webp",
+    "assets/gallery-10.webp"
+  ];
+  var gallery = document.getElementById('gallery');
+  PHOTOS.forEach(function(src, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', '写真 ' + (i+1) + ' を拡大');
+    var img = document.createElement('img');
+    img.src = src; img.alt = '狛威ミコ プライベート写真 ' + (i+1);
+    img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', function(){ openLb(i); });
+    gallery.appendChild(b);
+  });
+
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbCount = document.getElementById('lbCount'),
+      cur = 0;
+  function show(i){
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    lbImg.src = PHOTOS[cur];
+    lbCount.textContent = (cur+1) + ' / ' + PHOTOS.length;
+  }
+  function openLb(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') show(cur-1);
+    if(e.key === 'ArrowRight') show(cur+1);
+  });
+</script>
+</body>
+</html>
