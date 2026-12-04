@@ -210,6 +210,16 @@
     border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;letter-spacing:.14em;
   }
   footer .script{font-family:"Great Vibes",cursive;font-size:30px;color:var(--pink-soft);letter-spacing:0}
+  .counter-box{
+    display:inline-block;margin-top:28px;padding:20px 46px 17px;
+    background:var(--surface);border:1px solid var(--gold);border-radius:14px;
+    box-shadow:0 0 0 4px rgba(217,180,91,.08), 0 14px 34px rgba(0,0,0,.35);
+  }
+  .counter-label{font-family:"Zen Old Mincho",serif;font-size:14.5px;letter-spacing:.28em;color:var(--gold-soft)}
+  .counter-num{font-family:"Zen Old Mincho",serif;font-weight:400;font-size:44px;letter-spacing:.18em;color:var(--gold);line-height:1.3;text-shadow:0 0 18px rgba(255,150,200,.45)}
+  .counter-sub{font-family:"Zen Old Mincho",serif;font-size:12.5px;letter-spacing:.24em;color:var(--muted)}
+  .counter-you{margin-top:15px;font-size:12.5px;letter-spacing:.14em;color:var(--text)}
+  .counter-note{margin-top:8px;font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
 
   /* ---------- lightbox ---------- */
   .lb{
@@ -373,6 +383,13 @@
 <footer>
   <div class="script">See you at night…</div>
   <p style="margin-top:10px">© 狛威ミコ INUI MIKO</p>
+  <div class="counter-box" aria-label="来店カウンター">
+    <div class="counter-label">ご来店ありがとうございます</div>
+    <div class="counter-num" id="visitCount">------</div>
+    <div class="counter-sub">累計ご来店回数</div>
+    <p class="counter-you" id="visitYou"></p>
+    <div class="counter-note">※ページの閲覧回数を集計しています</div>
+  </div>
 </footer>
 
 <!-- ============ LIGHTBOX ============ -->
@@ -425,6 +442,20 @@
     if(e.key === 'ArrowLeft') show(cur-1);
     if(e.key === 'ArrowRight') show(cur+1);
   });
+</script>
+<script>
+  (function(){
+    var counted = null;
+    try { counted = sessionStorage.getItem('mikoCounted'); } catch(e) {}
+    var url = 'https://abacus.jasoncameron.dev/' + (counted ? 'get/' : 'hit/') + 'inui-miko-hp/visitors';
+    fetch(url).then(function(r){ return r.json(); }).then(function(d){
+      if (!d || typeof d.value !== 'number') return;
+      try { sessionStorage.setItem('mikoCounted', '1'); } catch(e) {}
+      var n = d.value;
+      document.getElementById('visitCount').textContent = String(n).padStart(6, '0');
+      document.getElementById('visitYou').textContent = 'あなたは ' + n + ' 回目のご来店です';
+    }).catch(function(){});
+  })();
 </script>
 </body>
 </html>
